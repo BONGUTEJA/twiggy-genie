@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --ink: #18181b;
+  --muted: #66635e;
+  --line: #e9e1d5;
+  --brand: #f85016;
+  --brand-dark: #dc3c08;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tactile warm canvas with subtle ambient glow */
+.genie-canvas {
+  background-color: #faf7f2;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 50% -4%, rgba(255, 161, 112, 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 88% 18%, rgba(255, 224, 178, 0.26), transparent 65%),
+    radial-gradient(circle at 1px 1px, rgba(160, 140, 115, 0.085) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 155, 138, 0.45);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(135, 122, 106, 0.65);
+}
+
+/* Editorial receipt dashed divider */
+.receipt-divider {
+  border-top: 1px dashed #e2d9cb;
+}
+
+/* Prose polish for Genie markdown replies */
+.genie-prose {
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: #27272a;
+}
+.genie-prose p {
+  margin: 0.42rem 0;
+}
+.genie-prose p:first-child {
+  margin-top: 0;
+}
+.genie-prose p:last-child {
+  margin-bottom: 0;
+}
+.genie-prose h1,
+.genie-prose h2,
+.genie-prose h3 {
+  font-family: var(--font-jakarta), var(--font-inter), sans-serif;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0.65rem 0 0.25rem;
+  letter-spacing: -0.015em;
+}
+.genie-prose ul,
+.genie-prose ol {
+  margin: 0.4rem 0;
+  padding-left: 1.25rem;
+}
+.genie-prose ul {
+  list-style: disc;
+}
+.genie-prose ol {
+  list-style: decimal;
+}
+.genie-prose li {
+  margin: 0.22rem 0;
+}
+.genie-prose li::marker {
+  color: #f85016;
+}
+.genie-prose strong {
+  font-weight: 650;
+  color: #111114;
+}
+.genie-prose code {
+  font-family: var(--font-mono), monospace;
+  background: #f5efe6;
+  color: #b62e07;
+  border: 1px solid #eadfce;
+  padding: 0.08rem 0.36rem;
+  border-radius: 0.38rem;
+  font-size: 0.82em;
+}
+.genie-prose table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0.6rem 0;
+  font-size: 0.83rem;
+  border: 1px solid #e7ded0;
+  border-radius: 0.7rem;
+  overflow: hidden;
+}
+.genie-prose th,
+.genie-prose td {
+  padding: 0.42rem 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid #efe8dc;
+}
+.genie-prose tr:last-child td {
+  border-bottom: none;
+}
+.genie-prose th {
+  background: #f7f2ea;
+  font-weight: 600;
+  color: #3f3f46;
+}
