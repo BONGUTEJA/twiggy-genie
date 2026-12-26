@@ -1,5 +1,16 @@
 # Twiggy Genie — Order Food Over MCP
 
+## Live Deployments
+| Component | URL |
+|---|---|
+| **Genie Web App (Frontend)** | [https://twiggy-genie-zeta-five.vercel.app](https://twiggy-genie-zeta-five.vercel.app) |
+| **Remote MCP Server (`Streamable HTTP`)** | `https://twiggy-genie-api-raz7.onrender.com/mcp` |
+| **Commerce REST API / Docs** | [https://twiggy-genie-api-raz7.onrender.com/docs](https://twiggy-genie-api-raz7.onrender.com/docs) |
+| **Health Check** | [https://twiggy-genie-api-raz7.onrender.com/health](https://twiggy-genie-api-raz7.onrender.com/health) |
+| **Public GitHub Repo** | [https://github.com/BONGUTEJA/twiggy-genie](https://github.com/BONGUTEJA/twiggy-genie) |
+
+> Demo login on the web app: click **Quick Demo** (`demo@twiggy.ai` / `demo1234` — Veg, No Peanut, Bengaluru). *(Render free tier may take ~30–40s to wake on the first request after idle.)*
+
 Twiggy Genie is an AI-native food delivery platform built for the **India AI Open Round 2 (AI Engineer — Build)** challenge. It delivers three cohesive components:
 
 1. **Twiggy Commerce API** (`FastAPI` + `SQLite` WAL): Auth & dietary profiles, search with real ETA calculation, closed-restaurant enforcement, carts, orders, and a real-time order-status simulator. Seeded idempotently from `dataset/twiggy_genie_v1` (120 restaurants `R001–R120`, 3,000 dishes `D0001–D3000`).
@@ -51,7 +62,7 @@ docker compose up --build
 
 ### Get a Test Bearer Token
 ```bash
-curl -X POST http://localhost:8000/api/eval/token \
+curl -X POST https://twiggy-genie-api-raz7.onrender.com/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{
     "diet": "veg",
@@ -81,7 +92,7 @@ Use the returned token as `Authorization: Bearer <token>` against `POST /mcp` an
 {
   "mcpServers": {
     "twiggy-genie": {
-      "url": "https://<your-deployed-backend>/mcp",
+      "url": "https://twiggy-genie-api-raz7.onrender.com/mcp",
       "headers": {
         "Authorization": "Bearer twg_<your-token>"
       }
