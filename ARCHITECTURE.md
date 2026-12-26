@@ -86,3 +86,25 @@ The backend uses the **Official MCP Python SDK v2 (`mcp>=2.4`, `MCPServer`)** mo
 - SQLite with `WAL` mode and foreign keys enabled via `DATABASE_PATH`.
 - Dataset (`120` restaurants `R001`–`R120`, `3,000` dishes `D0001`–`D3000`) seeds idempotently on startup, preserving all original IDs.
 - Pluggable LLM provider (`app/agent/llm.py`) supports **Gemini** (`google-genai`, default `gemini-3.5-flash-lite`) and any **OpenAI-compatible** endpoint (Groq, OpenRouter, OpenAI).
+
+## Data Model (SQLite WAL)
+| Table | Key Columns | Purpose |
+|---|---|---|
+| `users` | `id`, `email`, `password_hash` (`scrypt`), `diet`, `allergens_json`, `default_budget`, `lat`, `lng`, `city` | User accounts, dietary/allergen profiles & ETA origin |
+| `auth_tokens` | `token_hash` (SHA-256), `user_id`, `label`, `expires_at` | Bearer tokens for REST & `/mcp` (revocable, never stored raw) |
+| `restaurants` | `id` (`R001`–`R120`), `city`, `cuisine`, `description`, `sanitized_description`, `injection_detected`, `is_open`, `lat`, `lng` | Seeded catalog with prompt-injection audit flags |
+| `dishes` | `id` (`D0001`–`D3000`), `restaurant_id`, `veg_type`, `jain_friendly`, `spice_level`, `allergens_json`, `price`, `prep_minutes` | Menu items with exact dataset IDs & safety metadata |
+| `cart_items` | `user_id`, `dish_id`, `restaurant_id`, `quantity` | Per-user single-restaurant cart |
+| `order_confirmations` | `confirmation_id`, `user_id`, `cart_snapshot_hash`, `total_amount`, `requires_high_value_ack`, `expires_at`, `used_at` | Single-use, expiring, tamper-proof preview lock |
+| `orders` / `order_items` | `id`, `user_id`, `status`, `subtotal`, `delivery_fee`, `taxes`, `total_amount`, `confirmation_id`, `status_history_json` | Order records & lifecycle audit trail |
+| `conversations` / `chat_messages` | `id`, `user_id`, `role`, `content`, `tool_trace_json` | Persisted multi-turn chat history & tool traces |
+| `guardrail_events` | `user_id`, `rule`, `detail`, `source`, `created_at` | Observability log for blocked allergens, diet violations & injections |
+
+## Key Trade-offs
+| Decision | Trade-off | Why We Chose It |
+|---|---|---|
+| **SQLite (WAL) vs Postgres** | Single-node writes; Render Free tier resets ephemeral disk on redeploy (re-seeds catalog automatically) | Zero-setup portability, fast local/CI testing, and instant cold-start seeding; trivial path to mount `/app/data` or swap to Postgres later |
+| **Stateless Streamable HTTP `/mcp`** | No long-lived server-side MCP session affinity | Works seamlessly across Claude Desktop, Cursor, MCP Inspector, and automated HTTP test harnesses behind hosted proxies |
+| **In-process MCP registry call for Genie** | Genie skips the HTTP loopback overhead | Still invokes the **exact same `MCPServer` tool schemas & handlers** as `/mcp` — zero tool drift with lower latency |
+| **Server-enforced `confirmation_id` vs prompt confirmation** | Adds one required extra tool call (`preview_order`) | Makes unconfirmed, tampered, expired, or cross-user order placement structurally impossible even under prompt injection |
+| **Hardcoded allergen alias map vs LLM classification** | Requires maintaining synonym list | Deterministic, zero-latency, zero-hallucination blocking in `add_to_cart`, `preview_order`, and `place_order` |

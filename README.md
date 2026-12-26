@@ -183,3 +183,17 @@ This runs all **40 sample intents** from `dataset/twiggy_genie_v1/intents.json` 
 - **G2**: Preference memory from past orders ("Your Usual")
 - **G3**: Live order tracking pushed over SSE (`/api/orders/{id}/stream`)
 - **Bonus**: Voice ordering (Web Speech API in/out), Hinglish mode, time-of-day suggestions
+
+---
+
+## Test Login & Eval Token
+- **Web App Demo Login**: `demo@twiggy.ai` / `demo1234` (Veg, No Peanut, Bengaluru, ₹500 budget)
+- **Automated Eval Token**: `POST https://twiggy-genie-api-raz7.onrender.com/api/eval/token` (see above)
+- **MCP Endpoint**: `https://twiggy-genie-api-raz7.onrender.com/mcp`
+
+---
+
+## AI Usage Log
+- **AI Coding Assistant (Antigravity / Gemini)**: Used to accelerate scaffolding the FastAPI backend, MCP SDK v2 integration, Next.js UI components, pytest suite, and eval harness.
+- **Debugging & Verification**: Investigated and resolved MCP v2 `FastMCP` → `MCPServer` API migration, retired `gemini-2.5-flash` 404 → `gemini-3.5-flash-lite`, Intent #01 all-inclusive budget failure (`₹314 > ₹300`), Bengaluru Biryani 8-round tool loop, and Vercel `next@15.1.7` CVE-2025-66478 block → `15.5.31`.
+- **Verification Owned**: Reviewed all guardrail enforcement logic in code, verified all 15 pytest checks, ran all 40 end-to-end evals (`39/40`, 0 real violations), and verified live Vercel + Render + `/mcp` endpoints.
